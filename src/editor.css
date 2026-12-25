@@ -1,0 +1,82 @@
+.reader .ProseMirror{outline:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.reader.writing .ProseMirror{min-height:45vh;cursor:text;caret-color:var(--accent)}
+.reader .ProseMirror :is(h1,h2,h3){font-family:Georgia,serif;line-height:1.27;letter-spacing:-.025em;color:var(--text);margin:1em 0 .42em;scroll-margin-top:55px}
+.reader .ProseMirror :is(h1,h2,h3):first-child{margin-top:0}
+.reader .ProseMirror h1{font-size:1.78em}
+.reader .ProseMirror h2{font-size:1.39em}
+.reader .ProseMirror h3{font-size:1.13em}
+.reader .bullet{padding-left:1.6em;position:relative;margin:.16em 0}
+.reader .bullet:before{content:'•';color:var(--accent);position:absolute;left:.48em}
+.reader mark{color:#352b09;background:#ffea77;border-radius:.14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.dark .reader mark{background:#eed260;color:#211d0c}
+.reader .ProseMirror ::selection{background:#92b9f680;color:inherit}
+.formatbar{z-index:2}
+.context-panel{position:fixed;z-index:12;width:min(216px,95vw);padding:5px;border:1px solid var(--edge);background:var(--paper);border-radius:12px;box-shadow:0 4px 10px #0001,0 14px 42px #0002;color:var(--text);max-height:calc(100dvh - 16px);overflow:auto}
+.context-panel button{font-size:13px;width:100%;gap:10px;justify-content:flex-start;padding:8px 10px;border-radius:7px;min-height:35px}
+.context-panel button:disabled{opacity:.45}
+.context-panel button[aria-pressed=true]{background:var(--wash);color:var(--accent)}
+.context-panel button:hover:not(:disabled){background:var(--hover)}
+.context-panel i{width:12px;height:12px;background:#ffea77;border-radius:3px;box-shadow:inset 0 0 0 1px #0001}
+.tick{margin-left:auto}
+.separator{height:1px;background:var(--edge);margin:4px 5px}
+@media(max-width:460px){.formatbar{gap:0}.formatbar button{padding:9px 6px}.context-panel button{min-height:41px}}
+
+.context-panel small{margin:10px 8px 6px}
+.context-panel .options button{justify-content:center;padding:4px}
+.custom-row{display:flex;gap:6px;padding:6px}
+.custom-row input{flex:1;border:1px solid var(--edge);border-radius:7px;padding:5px}
+.custom-row button{width:auto;color:var(--accent)}
+
+.reader .ProseMirror mark{background:var(--hl);color:var(--on-hl)}
+.dark .reader .ProseMirror mark{background:var(--hl-dark);color:var(--on-hl-dark)}
+.font-ink{color:var(--fg)}
+.dark .font-ink{color:var(--fg-dark)}
+.color-split{display:flex;align-items:center}
+.color-split button:first-child{position:relative}
+.color-split button:first-child:after{content:'';position:absolute;bottom:3px;height:3px;width:18px;background:var(--light-ink);border-radius:2px;box-shadow:0 0 0 1px #8884}
+.dark .color-split button:first-child:after{background:var(--dark-ink)}
+.formatbar .color-split button:last-child{min-width:19px;padding:0}
+.formatbar .color-split button:last-child svg{display:block;width:13px}
+.context-panel.color-panel{width:min(288px,96vw);padding:8px}
+.swatches{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:4px}
+.swatches button,.swatches button:is(:hover:not(:disabled),[aria-pressed=true]){background:var(--light-ink);min-height:0;aspect-ratio:1;padding:0;justify-content:center;box-shadow:inset 0 0 0 1px #8884}
+.dark .swatches button,.dark .swatches button:is(:hover:not(:disabled),[aria-pressed=true]){background:var(--dark-ink)}
+.swatches button:is(:hover,[aria-pressed=true]){outline:2px solid var(--text);outline-offset:1px}
+.swatches svg{stroke:white;filter:drop-shadow(0 0 2px black)}
+.custom-row input[type=color]{flex:0 0 36px;height:36px;padding:2px}
+.color-panel [role=alert]{font-size:12px;color:var(--accent);padding:0 6px}
+
+.formatbar.floating{position:fixed;z-index:10;flex-wrap:nowrap;gap:1px;padding:4px;height:44px;border-radius:11px;max-width:calc(100vw - 12px);overflow-x:auto;scrollbar-width:none;box-shadow:0 3px 8px #0001,0 8px 26px #0002;animation:bar-in 140ms ease-out}
+.formatbar.floating button{min-width:32px;height:34px;min-height:34px;padding:6px;gap:2px}
+.formatbar.floating .color-split button:last-child{min-width:19px;padding:1px}
+.formatbar.floating button svg{display:block;width:17px;height:17px}
+.formatbar.floating .color-split button:last-child svg{width:13px}
+.formatbar .mode-toggle{position:relative;width:7.4em;margin-inline-end:10px;gap:6px}
+.mode-toggle:not(.back-write)::after{content:'';position:absolute;right:-6px;height:55%;border-right:1px solid var(--edge)}
+/* Keep the same wrapping geometry without blocking clicks on the preview below. */
+.formatbar.collapsed{background:transparent;border-color:transparent;pointer-events:none}
+.formatbar.collapsed > :not(.back-write){visibility:hidden}
+.formatbar .back-write{pointer-events:auto;background:var(--panel);box-shadow:0 0 0 1px var(--edge),0 2px 6px #0001}
+@keyframes bar-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.formatbar.floating{animation:none}}
+
+.contrast-ink{color:var(--contrast)}
+.dark .contrast-ink{color:var(--contrast-dark)}
+.reader .bullet:before{position:static;display:inline-block;width:1.12em;margin-left:-1.12em;text-align:left}
+@media(max-width:460px){
+  .formatbar:not(.floating) button{min-width:34px;padding:6px;gap:3px}
+  .formatbar:not(.floating) .color-split button:last-child{min-width:19px;padding:0}
+  .formatbar .mode-toggle{width:40px}
+  .formatbar .mode-toggle span{display:none}
+}
+
+.reader .ProseMirror hr{border:0;height:1px;background:color-mix(in srgb,var(--copy) 28%,transparent);margin:1.25em 0}
+.reader .ProseMirror hr.ProseMirror-selectednode{outline:2px solid var(--accent)}
+.note-card{position:relative}
+.card-more,.body-more{display:none}
+@media(pointer:coarse),(max-width:740px){
+  .card-more,.body-more{display:flex;justify-content:center;width:40px;height:40px;color:var(--muted)}
+  .card-more{position:absolute;right:4px;top:5px}
+  .note-card .row strong{padding-right:34px}
+  .body-more{margin:-12px 0 4px auto}
+}

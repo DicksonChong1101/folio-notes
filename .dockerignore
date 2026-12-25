@@ -1,0 +1,25 @@
+# Send only build inputs and runtime source to the Docker builder.
+**
+!package.json
+!package-lock.json
+!index.html
+!vite.config.js
+!server.js
+!server/
+server/**
+!server/*.js
+!src/
+src/**
+!src/*.js
+!src/*.vue
+!src/*.css
+!public/
+public/**
+!public/*.svg
+**/node_modules
+**/dist
+**/data
+**/.env*
+**/*.db*
+**/*.sqlite*
+**/*.log

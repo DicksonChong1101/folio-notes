@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 220" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f6e2c7"/><stop offset="1" stop-color="#ffefdc"/></linearGradient>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/></filter>
+<path id="pine" d="M0 0 -6 18 -3 17 -11 30 -6 28 -14 40 -7 38 -17 51 -1 47 0 56 2 47 15 50 7 39 13 41 5 28 10 30 3 17 6 18Z"/>
+<g id="stand"><use href="#pine" transform="translate(0 20) scale(.6)"/><use href="#pine" x="14"/><use href="#pine" transform="translate(28 14) scale(.8)"/><use href="#pine" transform="translate(41 28) scale(.45)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1100V220H0z"/>
+<circle cx="738" cy="84" r="51" fill="#de664a"/>
+<path fill="#e5bd99" d="M0 95 107 77 190 85 303 45 339 53 356 51 438 84 531 106 616 95 736 113 808 106 890 84 1100 42V220H0Z"/>
+<path fill="#bc9980" d="m0 65 57 13 94 41 49 7 75-19 51-21 30-2 52-23 35 15 16 4 70 27 63 11 92 29 123-30 76-2 81-46 136-30V220H0Z"/>
+<path fill="#fff0d8" opacity=".85" d="M233 128h268l153-10-175-3 26-3 343 6-187 20-280-4zM50 88l266-15-72 12 130 1-212 10z"/>
+<path fill="#8e8a79" d="M0 76Q70 80 136 103T285 124Q432 181 629 163L825 108 901 87 956 88 1045 49 1100 39V220H0Z"/>
+<path fill="#f7dfc0" d="M300 155H860L710 173 485 180z"/>
+<path fill="#556a62" d="M0 101 96 112 175 145 305 150 461 185 546 190 765 151 907 117 1100 100V220H0Z"/>
+<g fill="#384e48"><use href="#stand" x="16" y="83"/><use href="#stand" x="61" y="96"/><use href="#stand" x="95" y="101"/><use href="#stand" x="146" y="120"/><use href="#stand" x="203" y="140"/>
+<path d="M0 112Q152 158 261 177T584 220H0Z"/></g>
+<g fill="#32463f">
+<path d="M934 53h3l2 18h-7zM919 81q14-6 16-14 4 8 18 14H919m-6 18q19-7 22-16 4 9 23 16h-45m-6 20q22-8 28-18 5 10 29 18zM924 81h23v17h-23zm-4 18h31v16h-31zm-2 20h36v38h-36z"/>
+<use href="#stand" x="988" y="83"/><use href="#stand" x="1040" y="63"/><use href="#stand" x="963" y="108"/><use href="#stand" x="863" y="115"/><use href="#stand" x="814" y="129"/><use href="#stand" x="767" y="142"/>
+<path d="M511 220Q650 210 749 187T920 136L1100 86V220Z"/></g>
+<path stroke="#564d43" fill="none" stroke-width="2" stroke-linecap="round" d="M571 53q7-1 11 4 1-6 10-8m13-15q5 0 9 4 1-5 8-6m-6 38q4-1 7 2 1-4 6-5"/>
+<path filter="url(#noise)" opacity=".23" d="M0 0h1100v220H0z"/>
+</svg>

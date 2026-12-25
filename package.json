@@ -1,0 +1,35 @@
+{
+  "name": "folio-notes",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"node --watch server.js\" \"vite --configLoader native\"",
+    "build": "vite build --configLoader native",
+    "start": "node server.js",
+    "backup": "node server/backup.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.96.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.0",
+    "helmet": "^8.1.0",
+    "prosemirror-commands": "^1.7.3",
+    "prosemirror-history": "^1.5.3",
+    "prosemirror-inputrules": "^1.7.0",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.26.0",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.45.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "concurrently": "^9.2.1",
+    "vite": "^8.4.6"
+  }
+}
